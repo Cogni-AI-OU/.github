@@ -45,6 +45,11 @@ on:
         required: false
         type: string
         default: ''
+      timeout_minutes:
+        description: Maximum job runtime in minutes
+        required: false
+        type: number
+        default: 30
 env:
   # Keep the commands and packages in lexicographical order.
   REQUIRED_COMMANDS: >-
@@ -152,3 +157,4 @@ jobs:
               exit 1
             fi
             echo "✓ All devcontainer tests passed!"
+    timeout-minutes: ${{ inputs.timeout_minutes || 30 }}
